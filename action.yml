@@ -148,7 +148,8 @@ runs:
       shell: bash
       run: |
         diagnostics_dir=$(mktemp -d "${RUNNER_TEMP}/enkii-diagnostics-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-XXXXXX")
-        echo "ENKII_DIAGNOSTICS_DIR=$diagnostics_dir" >> "$GITHUB_ENV"
+        safe=$(printf '%s' "$diagnostics_dir" | tr -d '\n\r')
+        echo "ENKII_DIAGNOSTICS_DIR=$safe" >> "$GITHUB_ENV"
 
     - name: Run enkii
       id: enkii
